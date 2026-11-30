@@ -17,6 +17,7 @@ export type { DbRound, ArchivedSeason };
 export interface Player {
   id: string;
   rating: number;
+  active: boolean;
 }
 
 export interface RecordRankedGameArgs {
@@ -53,6 +54,14 @@ export async function getPlayersByIds(ids: string[]): Promise<Player[]> {
 
   if (error) throw new Error(error.message);
   return ((data as Player[]) ?? []).filter((p) => !isInternalPlayerId(p.id));
+}
+
+export async function setPlayerActive(id: string, active: boolean): Promise<void> {
+  const { error } = await supabase
+    .from('players')
+    .update({ active })
+    .eq('id', id);
+  if (error) throw new Error(error.message);
 }
 
 export async function getSeasons(): Promise<ArchivedSeason[]> {
