@@ -7,3 +7,4 @@ export { default as DealerSelectionModal } from './DealerSelectionModal';
 export { default as SettingsModal } from './SettingsModal';
 export { default as RecordRankedGameModal } from './RecordRankedGameModal';
 export { default as SaveResetLeaderboardModal } from './SaveResetLeaderboardModal';
+export { default as ManageActivePlayersModal } from './ManageActivePlayersModal';
